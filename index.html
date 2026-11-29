@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keysound: Build a keyboard. Hear it everywhere.</title>
+  <meta name="description" content="Build a mechanical keyboard, hear the recording, then let that sound follow your real keyboard on macOS.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/keysound-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="brand/keysound-16.png">
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#F4EBDD">
+  <meta property="og:title" content="Keysound: Build a keyboard. Hear it everywhere.">
+  <meta property="og:description" content="Build a mechanical keyboard, hear the recording, then let that sound follow your real keyboard on macOS.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": { "three": "./vendor/three.module.js" }
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="container top-row">
+      <a class="brand" href="#studio">
+        <img class="brand-icon" src="brand/keysound-48.png" srcset="brand/keysound-48.png 1x, brand/keysound-96.png 2x" width="40" height="40" alt="">
+        <span>Keysound</span>
+      </a>
+      <div class="hero-text">
+        <h1 data-i18n="title">Build a keyboard. Hear it everywhere.</h1>
+        <p class="lead" data-i18n="lead">Pick the parts, press a key, and hear that exact build.</p>
+      </div>
+      <div class="tools">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+        </div>
+        <a class="download" href="https://github.com/h-vien/keysound-page/releases/latest/download/Keysound.dmg" data-i18n="download">Download for macOS</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container studio" id="studio">
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="3D keyboard. Click a key or type to hear it."></canvas>
+        <p id="status">Click a key, or type.</p>
+        <div id="tray" class="tray" role="group" aria-label="Keyboard parts"></div>
+      </div>
+    </div>
+
+    <section class="parts" aria-labelledby="parts-title">
+      <div class="container parts-grid">
+        <div class="head">
+          <h2 id="parts-title" data-i18n="partsTitle">Every part changes the sound.</h2>
+          <p class="lead" data-i18n="partsLead">The page runs the same ratios the Mac app does.</p>
+        </div>
+        <table class="part-table">
+          <thead>
+            <tr><th scope="col" data-i18n="partCol">Part</th><th scope="col" data-i18n="effectCol">What it changes</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="p1">Switch and keycaps</th><td data-i18n="p1e">Picks the base recording. Where a material was never recorded, a pitch and EQ shift stands in.</td></tr>
+            <tr><th scope="row" data-i18n="p2">Case</th><td data-i18n="p2e">Moves the pitch and tilts the low and high end.</td></tr>
+            <tr><th scope="row" data-i18n="p3">Foam and lube</th><td data-i18n="p3e">Cut the highs, shorten the tail, and play a little quieter.</td></tr>
+            <tr><th scope="row" data-i18n="p4">Key size</th><td data-i18n="p4e">Space, Enter, Shift and Backspace sit lower, the weight of a stabilizer.</td></tr>
+            <tr><th scope="row" data-i18n="p5">Sculpt</th><td data-i18n="p5e">A last ±2 semitones of pitch and ±6 dB of brightness, depth and gain.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mac" aria-labelledby="mac-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="mac-title" data-i18n="macTitle">Then it follows your real keyboard.</h2>
+          <p class="lead" data-i18n="macLead">The build you hear here becomes the sound of every app you type in.</p>
+        </div>
+        <ol class="steps">
+          <li><h3 data-i18n="s1">Open it from the menu bar</h3><p data-i18n="s1e">Keysound is a menu-bar app for macOS 13 or later.</p></li>
+          <li><h3 data-i18n="s2">Assemble the board</h3><p data-i18n="s2e">The first run walks you through PCB, foam, switches, lube and keycaps, then a typing test.</p></li>
+          <li><h3 data-i18n="s3">Allow Input Monitoring</h3><p data-i18n="s3e">In Privacy &amp; Security. The app notices the grant by itself.</p></li>
+          <li><h3 data-i18n="s4">Type anywhere</h3><p data-i18n="s4e">Every app plays your build. Mute one from the menu bar when you need quiet.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <h2 id="privacy-title" class="statement" data-i18n="privacyTitle">It hears which key moved, never what you typed.</h2>
+        <ul class="facts">
+          <li data-i18n="pr1">Key codes and up or down. Never characters.</li>
+          <li data-i18n="pr2">No network code. Nothing leaves your Mac.</li>
+          <li data-i18n="pr3">Password fields stay silent: Secure Input is respected.</li>
+          <li data-i18n="pr4">Optional stats count keys per day, never text.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-title">
+      <div class="container close-grid">
+        <div class="close-action">
+          <h2 id="close-title" data-i18n="closeTitle">Take the build home.</h2>
+          <p class="lead" data-i18n="closeLead">One download for macOS 13 or later.</p>
+          <p><a class="download download-lg" href="https://github.com/h-vien/keysound-page/releases/latest/download/Keysound.dmg" data-i18n="download">Download for macOS</a></p>
+          <p class="fine" data-i18n="macFine">Signed with a Developer ID and notarized by Apple. On first launch macOS asks you to allow Input Monitoring.</p>
+        </div>
+        <ul class="in-app">
+          <li data-i18n="f1">A floating keyboard overlay that presses along with you</li>
+          <li data-i18n="f2">Five layouts, from 60% to full-size</li>
+          <li data-i18n="f3">Save and share builds as .keebpack files</li>
+          <li data-i18n="f4">Import Mechvibes v2 sound packs</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <a class="foot-mark" href="#studio">
+        <img class="foot-icon" src="brand/keysound-192.png" srcset="brand/keysound-192.png 1x, brand/keysound-512.png 2x" width="128" height="128" alt="">
+        <span>Keysound</span>
+      </a>
+      <p data-i18n="credit">Key recordings are from Mechvibes packs, MIT license.</p>
+    </div>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

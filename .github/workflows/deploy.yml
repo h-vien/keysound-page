@@ -1,0 +1,57 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check scripts parse
+        run: for f in *.js; do node --check "$f"; done
+
+      # Every local file the page links to (styles, scripts, icons, manifest) must exist.
+      - name: Check local references
+        run: |
+          missing=0
+          for ref in $(grep -oE '(href|src)="[^"#:]+"' index.html | sed -E 's/^(href|src)="//; s/"$//' | sort -u); do
+            [[ -e "$ref" ]] || { echo "::error file=index.html::missing $ref"; missing=1; }
+          done
+          for ref in $(grep -oE 'brand/[a-z0-9-]+\.png' index.html site.webmanifest | cut -d: -f2 | sort -u); do
+            [[ -e "$ref" ]] || { echo "::error::missing $ref"; missing=1; }
+          done
+          exit $missing
+
+      # Only what the page serves: no docs, no repo files.
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -R index.html styles.css *.js favicon.ico site.webmanifest brand packs vendor _site/
+          cp THIRD_PARTY_LICENSES.md _site/
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,203 @@
+import {
+  switches, cases, themes, copy, packFor, initialBuild, heroSwitches, heroCases, switchHousing,
+} from "./catalog.js"
+import { layout } from "./layouts.js"
+import { createAudio, soundParams } from "./audio.js"
+import { createStage } from "./scene.js"
+
+const build = structuredClone(initialBuild)
+let lang = localStorage.getItem("keysound-lang") === "vi" ? "vi" : "en"
+const audio = createAudio()
+const canvas = document.querySelector("#stage")
+const stage = createStage(canvas)
+const statusEl = document.querySelector("#status")
+let pack = packFor(build)
+let armed = false
+let failed = false
+
+function t(key) {
+  return copy[lang][key]
+}
+
+function applyCopy() {
+  document.documentElement.lang = lang
+  document.title = `Keysound: ${t("title")}`
+  document.querySelector(".lang").setAttribute("aria-label", t("langLabel"))
+  for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n)
+  canvas.setAttribute("aria-label", t("stageLabel"))
+  for (const btn of document.querySelectorAll(".lang button")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang))
+  }
+  renderTray()
+  paintStatus()
+}
+
+function paintStatus() {
+  if (failed) statusEl.textContent = t("error")
+  else if (!armed) statusEl.textContent = t("hint")
+  else statusEl.textContent = t("ready")
+}
+
+// The hero offers three choices: switch, case and keycap theme. Foam, lube and layout
+// keep the app's defaults so the first screen stays one keyboard and a short row of parts.
+function renderTray() {
+  const root = document.querySelector("#tray")
+  root.innerHTML = ""
+  root.append(group(t("switch"), heroSwitches.map((id) => switches.find((s) => s.id === id)), (item) => chipButton({
+    pressed: item.id === build.switchId,
+    title: item.title.replace("Cherry MX ", "MX "),
+    dot: switchHousing[item.id],
+    label: `${item.title}, ${item.feel[lang]}`,
+    onClick: () => { build.switchId = item.id; changedPack() },
+  })))
+  root.append(group(t("case"), heroCases.map((id) => cases.find((c) => c.id === id)), (item) => chipButton({
+    pressed: item.id === build.caseId,
+    title: item[lang],
+    label: `${item[lang]}, ${item.blurb[lang]}`,
+    onClick: () => { build.caseId = item.id; syncScene(); renderTray() },
+  })))
+
+  const theme = themes.find((item) => item.id === build.themeId)
+  const themeGroup = document.createElement("div")
+  themeGroup.className = "group"
+  const themeLabel = document.createElement("p")
+  themeLabel.className = "label"
+  themeLabel.textContent = t("theme")
+  const themeName = document.createElement("span")
+  themeName.className = "theme-name"
+  themeName.textContent = theme.name
+  themeLabel.append(" ", themeName)
+  const swatches = document.createElement("div")
+  swatches.className = "swatches"
+  for (const item of themes) {
+    const btn = document.createElement("button")
+    btn.type = "button"
+    btn.className = "swatch"
+    btn.style.background = item.alpha
+    btn.style.boxShadow = `inset 0 0 0 7px ${item.mod}`
+    btn.setAttribute("aria-pressed", String(item.id === build.themeId))
+    btn.setAttribute("aria-label", item.name)
+    btn.title = item.name
+    btn.addEventListener("click", () => { build.themeId = item.id; syncScene(); renderTray() })
+    swatches.append(btn)
+  }
+  themeGroup.append(themeLabel, swatches)
+  root.append(themeGroup)
+}
+
+function group(title, items, render) {
+  const wrap = document.createElement("div")
+  wrap.className = "group"
+  const label = document.createElement("p")
+  label.className = "label"
+  label.textContent = title
+  const row = document.createElement("div")
+  row.className = "chips"
+  for (const item of items) row.append(render(item))
+  wrap.append(label, row)
+  return wrap
+}
+
+function chipButton({ pressed, title, dot, label, onClick }) {
+  const btn = document.createElement("button")
+  btn.type = "button"
+  btn.className = dot ? "chip dotted" : "chip"
+  btn.setAttribute("aria-pressed", String(pressed))
+  if (label) btn.title = label
+  if (dot) {
+    // The switch's stem colour, the same one the 3D housing takes.
+    const mark = document.createElement("span")
+    mark.className = "stem"
+    mark.style.background = dot
+    btn.append(mark)
+  }
+  const text = document.createElement("span")
+  text.className = "chip-text"
+  text.textContent = title
+  btn.append(text)
+  btn.addEventListener("click", onClick)
+  return btn
+}
+
+function syncScene() {
+  stage.apply(layout(build.layout), build)
+}
+
+async function changedPack() {
+  pack = packFor(build)
+  syncScene()
+  renderTray()
+  if (!armed) return
+  failed = false
+  statusEl.textContent = t("loading")
+  try {
+    await audio.use(pack.dir)
+    paintStatus()
+  } catch {
+    failed = true
+    paintStatus()
+  }
+}
+
+async function unlock() {
+  await audio.resume()
+  if (armed && !failed) return
+  statusEl.textContent = t("loading")
+  try {
+    await audio.use(pack.dir)
+    armed = true
+    failed = false
+  } catch {
+    failed = true
+  }
+  paintStatus()
+}
+
+function strike(code, down) {
+  stage.press(code, down)
+  if (!armed || failed) return
+  audio.play(code, down, soundParams(build, code, pack.native))
+}
+
+const held = new Set()
+window.addEventListener("keydown", async (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.code === "Tab") return
+  if (e.target.closest("input, textarea, select")) return
+  e.preventDefault()
+  if (held.has(e.code)) return
+  held.add(e.code)
+  await unlock()
+  strike(e.code, true)
+})
+window.addEventListener("keyup", (e) => {
+  if (!held.has(e.code)) return
+  held.delete(e.code)
+  strike(e.code, false)
+})
+
+let pointerCode = null
+canvas.addEventListener("pointerdown", async (e) => {
+  await unlock()
+  pointerCode = stage.codeAt(e)
+  if (pointerCode) strike(pointerCode, true)
+})
+function releasePointer() {
+  if (!pointerCode) return
+  strike(pointerCode, false)
+  pointerCode = null
+}
+canvas.addEventListener("pointerup", releasePointer)
+canvas.addEventListener("pointercancel", releasePointer)
+
+document.querySelectorAll(".lang button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    lang = btn.dataset.lang
+    localStorage.setItem("keysound-lang", lang)
+    applyCopy()
+  })
+})
+
+window.addEventListener("resize", () => stage.resize())
+applyCopy()
+syncScene()
+stage.resize()
