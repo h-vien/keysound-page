@@ -21,5 +21,5 @@ The app's release workflow attaches the signed, notarized DMG to a release here 
 
 ## Credits
 
-Key recordings are Mechvibes packs, MIT license: see `THIRD_PARTY_LICENSES.md` and `packs/*/LICENSE.txt`.
+Key recordings are Keysound packs, MIT license: see `THIRD_PARTY_LICENSES.md` and `packs/*/LICENSE.txt`.
 3D rendering uses [three.js](https://threejs.org) (MIT), vendored in `vendor/`.
