@@ -9,7 +9,9 @@ Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `mai
   when presets change there, update these too.
 - `vendor/` and `packs/` are third-party/bundled assets — don't edit. `packs/` are Mechvibes MIT packs:
   keep their `LICENSE.txt` files and `MECHVIBES_LICENSE.txt`.
-- The download button links `releases/latest/download/Keysound.dmg` of this repo. The app repo's
-  release workflow uploads the notarized DMG here; nothing in this repo builds it.
+- The download button links `releases/latest/download/Keysound.dmg` of this repo. `.github/workflows/release.yml`
+  builds it: pushing a `v0.2.0+3` tag in the private app repo sends a `release-dmg` dispatch here, and the
+  workflow checks out that tag, signs, notarizes and publishes the DMG. This repo is public, so its logs
+  must never print commit subjects or source.
 - Verify by serving the folder (`python3 -m http.server`) and opening it at desktop and ~400 px widths;
   check the language toggle. Opening `index.html` from disk does not work (ES modules).
