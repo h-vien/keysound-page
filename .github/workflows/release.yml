@@ -42,7 +42,8 @@ concurrency:
 
 jobs:
   dmg:
-    runs-on: macos-15
+    # GitHub-hosted Xcode image; the plain macos-* labels keep getting cancelled (job never acquired).
+    runs-on: macos-latest
     timeout-minutes: 90
     env:
       SIGN_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
