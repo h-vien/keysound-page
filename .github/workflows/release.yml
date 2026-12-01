@@ -42,7 +42,7 @@ concurrency:
 
 jobs:
   dmg:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 90
     env:
       SIGN_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
