@@ -164,6 +164,10 @@ export const copy = {
     f4: "Import Keysound v2 sound packs",
     macFine: "Signed with a Developer ID and notarized by Apple. On first launch macOS asks you to allow Input Monitoring.",
     credit: "Key recordings are from Keysound packs, MIT license.",
+    ossTitle: "Open-source attribution",
+    ossLead: "Real mechanical switch recordings courtesy of",
+    ossLicense: "MIT License",
+    ossNotices: "Full License & Notices",
   },
   vi: {
     title: "Dựng một bàn phím. Nghe nó ở khắp nơi.",
@@ -235,6 +239,10 @@ export const copy = {
     f4: "Nhập sound pack Keysound v2",
     macFine: "Được ký Developer ID và Apple notarize. Lần đầu mở, macOS sẽ hỏi bạn cho phép Input Monitoring.",
     credit: "Bản ghi phím lấy từ pack Keysound, giấy phép MIT.",
+    ossTitle: "Ghi nhận mã nguồn mở",
+    ossLead: "Bản ghi âm switch cơ thật được cung cấp bởi",
+    ossLicense: "Giấy phép MIT",
+    ossNotices: "Toàn văn giấy phép & ghi chú",
   },
 }
 

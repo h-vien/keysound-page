@@ -3,6 +3,7 @@
 ## Keysound sound packs (`Resources/Packs/*`)
 
 Base keyboard sound packs `cherrymx-*`, `eg-*`, `topre-purple-hybrid-pbt` are copied from
+[hainguyents13/mechvibes](https://github.com/hainguyents13/mechvibes) — real mechanical switch recordings, **MIT License**.
 
 Additional community keyboard sound packs fetched from [Keysound.com/sound-packs](https://Keysound.com/sound-packs):
 
