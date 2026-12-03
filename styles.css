@@ -198,6 +198,8 @@ h1 {
 
 .tools {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: var(--space-xs);
 }
@@ -554,7 +556,12 @@ h3 {
 
 .close-action p { margin: 0; }
 
-.close-action .download-lg { margin-top: var(--space-xs); }
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
 
 .fine {
   color: var(--color-ink-soft);

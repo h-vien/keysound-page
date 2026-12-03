@@ -15,6 +15,25 @@ let pack = packFor(build)
 let armed = false
 let failed = false
 
+// The Windows installer's file name carries the version, so it has no fixed latest/download URL, and a
+// Mac-only release can become "latest". Use the newest published release that has a .exe; the hard-coded
+// href stays as the fallback when the API is unreachable or rate-limited.
+async function resolveWindowsDownload() {
+  try {
+    const res = await fetch("https://api.github.com/repos/h-vien/keysound-page/releases?per_page=20")
+    if (!res.ok) return
+    for (const release of await res.json()) {
+      if (release.draft || release.prerelease) continue
+      const exe = release.assets.find((asset) => /\.exe$/i.test(asset.name))
+      if (!exe) continue
+      for (const link of document.querySelectorAll('.download[data-os="win"]')) link.href = exe.browser_download_url
+      return
+    }
+  } catch {
+    // keep the fallback link
+  }
+}
+
 function t(key) {
   return copy[lang][key]
 }
@@ -198,6 +217,7 @@ document.querySelectorAll(".lang button").forEach((btn) => {
 })
 
 window.addEventListener("resize", () => stage.resize())
+resolveWindowsDownload()
 applyCopy()
 syncScene()
 stage.resize()
