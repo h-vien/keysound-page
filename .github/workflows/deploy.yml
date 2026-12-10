@@ -23,8 +23,10 @@ jobs:
       - name: Check local references
         run: |
           missing=0
-          for ref in $(grep -oE '(href|src)="[^"#:]+"' index.html | sed -E 's/^(href|src)="//; s/"$//' | sort -u); do
-            [[ -e "$ref" ]] || { echo "::error file=index.html::missing $ref"; missing=1; }
+          for page in index.html privacy.html; do
+            for ref in $(grep -oE '(href|src)="[^"#:]+"' "$page" | sed -E 's/^(href|src)="//; s/"$//' | sort -u); do
+              [[ -e "$ref" ]] || { echo "::error file=$page::missing $ref"; missing=1; }
+            done
           done
           for ref in $(grep -oE 'brand/[a-z0-9-]+\.png' index.html site.webmanifest | cut -d: -f2 | sort -u); do
             [[ -e "$ref" ]] || { echo "::error::missing $ref"; missing=1; }
@@ -35,7 +37,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -R index.html styles.css *.js favicon.ico site.webmanifest brand packs vendor _site/
+          cp -R index.html privacy.html styles.css *.js favicon.ico site.webmanifest robots.txt sitemap.xml brand packs vendor _site/
           cp THIRD_PARTY_LICENSES.md _site/
 
       - uses: actions/upload-pages-artifact@v5

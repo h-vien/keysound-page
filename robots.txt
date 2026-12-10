@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://h-vien.github.io/keysound-page/sitemap.xml

@@ -1071,6 +1071,18 @@ export function createStage(canvas) {
     dirty = true
   }
 
+  // Web only: where a key sits on the canvas, in CSS pixels, so the page can draw a ripple there.
+  const projected = new THREE.Vector3()
+  function screenOf(code) {
+    const group = keys.get(code)
+    if (!group) return null
+    group.getWorldPosition(projected).project(camera)
+    return {
+      x: (projected.x + 1) / 2 * canvas.clientWidth,
+      y: (1 - projected.y) / 2 * canvas.clientHeight,
+    }
+  }
+
   function resize() {
     const w = canvas.clientWidth || 1
     const h = canvas.clientHeight || 1
@@ -1162,5 +1174,5 @@ export function createStage(canvas) {
   }
   requestAnimationFrame(tick)
 
-  return { apply, press, resize, codeAt, moved: () => moved }
+  return { apply, press, resize, codeAt, screenOf, moved: () => moved }
 }

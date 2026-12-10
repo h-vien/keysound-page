@@ -14,6 +14,13 @@ const statusEl = document.querySelector("#status")
 let pack = packFor(build)
 let armed = false
 let failed = false
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+const heading = document.querySelector("h1")
+const rings = [...document.querySelectorAll(".rings .ring")]
+let ringIndex = 0
+let lastThump = -Infinity
+// The control the visitor just picked springs once; the tray is rebuilt on every pick, so it is marked by key.
+let picked = null
 
 // The Windows installer's file name carries the version, so it has no fixed latest/download URL, and a
 // Mac-only release can become "latest". Use the newest published release that has a .exe; the hard-coded
@@ -63,6 +70,7 @@ function renderTray() {
   const root = document.querySelector("#tray")
   root.innerHTML = ""
   root.append(group(t("switch"), heroSwitches.map((id) => switches.find((s) => s.id === id)), (item) => chipButton({
+    key: `switch:${item.id}`,
     pressed: item.id === build.switchId,
     title: item.title.replace("Cherry MX ", "MX "),
     dot: switchHousing[item.id],
@@ -70,6 +78,7 @@ function renderTray() {
     onClick: () => { build.switchId = item.id; changedPack() },
   })))
   root.append(group(t("case"), heroCases.map((id) => cases.find((c) => c.id === id)), (item) => chipButton({
+    key: `case:${item.id}`,
     pressed: item.id === build.caseId,
     title: item[lang],
     label: `${item[lang]}, ${item.blurb[lang]}`,
@@ -97,11 +106,13 @@ function renderTray() {
     btn.setAttribute("aria-pressed", String(item.id === build.themeId))
     btn.setAttribute("aria-label", item.name)
     btn.title = item.name
-    btn.addEventListener("click", () => { build.themeId = item.id; syncScene(); renderTray() })
+    if (picked === `theme:${item.id}`) btn.classList.add("picked")
+    btn.addEventListener("click", () => { picked = `theme:${item.id}`; build.themeId = item.id; syncScene(); renderTray() })
     swatches.append(btn)
   }
   themeGroup.append(themeLabel, swatches)
   root.append(themeGroup)
+  picked = null
 }
 
 function group(title, items, render) {
@@ -117,7 +128,7 @@ function group(title, items, render) {
   return wrap
 }
 
-function chipButton({ pressed, title, dot, label, onClick }) {
+function chipButton({ key, pressed, title, dot, label, onClick }) {
   const btn = document.createElement("button")
   btn.type = "button"
   btn.className = dot ? "chip dotted" : "chip"
@@ -134,7 +145,8 @@ function chipButton({ pressed, title, dot, label, onClick }) {
   text.className = "chip-text"
   text.textContent = title
   btn.append(text)
-  btn.addEventListener("click", onClick)
+  btn.addEventListener("click", () => { picked = key; onClick() })
+  if (key && key === picked) btn.classList.add("picked")
   return btn
 }
 
@@ -172,8 +184,30 @@ async function unlock() {
   paintStatus()
 }
 
+// A ripple from the key that went down, and the heading gives under a key, at most once a beat.
+function react(code) {
+  if (reduced) return
+  const at = stage.screenOf(code)
+  if (at) {
+    const ring = rings[ringIndex++ % rings.length]
+    ring.style.setProperty("--rx", `${at.x.toFixed(0)}px`)
+    ring.style.setProperty("--ry", `${at.y.toFixed(0)}px`)
+    ring.classList.remove("go")
+    void ring.offsetWidth
+    ring.classList.add("go")
+  }
+  const now = performance.now()
+  if (now - lastThump > 260) {
+    lastThump = now
+    heading.classList.remove("thump")
+    void heading.offsetWidth
+    heading.classList.add("thump")
+  }
+}
+
 function strike(code, down) {
   stage.press(code, down)
+  if (down) react(code)
   if (!armed || failed) return
   audio.play(code, down, soundParams(build, code, pack.native))
 }
@@ -216,7 +250,23 @@ document.querySelectorAll(".lang button").forEach((btn) => {
   })
 })
 
+// The first-run steps light one by one as they reach the middle of the screen.
+function lightSteps() {
+  const steps = document.querySelectorAll(".steps li")
+  if (reduced || !("IntersectionObserver" in window)) return
+  document.documentElement.classList.add("steps-motion")
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add("lit")
+      io.unobserve(entry.target)
+    }
+  }, { rootMargin: "0px 0px -45% 0px" })
+  steps.forEach((step) => io.observe(step))
+}
+
 window.addEventListener("resize", () => stage.resize())
+lightSteps()
 resolveWindowsDownload()
 applyCopy()
 syncScene()

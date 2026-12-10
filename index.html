@@ -16,15 +16,36 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Keysound">
   <meta property="og:url" content="https://h-vien.github.io/keysound-page/">
-  <meta property="og:image" content="https://h-vien.github.io/keysound-page/brand/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:image" content="https://h-vien.github.io/keysound-page/brand/og-image.png?v=2">
+  <meta property="og:image:secure_url" content="https://h-vien.github.io/keysound-page/brand/og-image.png?v=2">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Keysound: a wooden mechanical keyboard with sage and cream keycaps on a desk mat, beside the line Build a keyboard. Hear it everywhere.">
+  <meta property="og:image:alt" content="Keysound: a wooden mechanical keyboard with sage and cream keycaps on a desk mat, beside the line Build a keyboard. Hear it everywhere. For macOS and Windows.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Keysound: Build a keyboard. Hear it everywhere.">
   <meta name="twitter:description" content="Build a mechanical keyboard, hear the recording, then let that sound follow your real keyboard on macOS and Windows.">
-  <meta name="twitter:image" content="https://h-vien.github.io/keysound-page/brand/og-image.png">
+  <meta name="twitter:image" content="https://h-vien.github.io/keysound-page/brand/og-image.png?v=2">
+  <meta name="twitter:image:alt" content="Keysound: a wooden mechanical keyboard with sage and cream keycaps on a desk mat, beside the line Build a keyboard. Hear it everywhere. For macOS and Windows.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://h-vien.github.io/keysound-page/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Keysound",
+    "description": "Build a mechanical keyboard, hear the recording, then let that sound follow your real keyboard on macOS and Windows.",
+    "url": "https://h-vien.github.io/keysound-page/",
+    "image": "https://h-vien.github.io/keysound-page/brand/og-image.png",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 or later, Windows (64-bit)",
+    "downloadUrl": "https://github.com/h-vien/keysound-page/releases/latest",
+    "inLanguage": ["en", "vi"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">
   {
@@ -42,7 +63,7 @@
       <div class="hero-text">
         <h1 data-i18n="title">Build a keyboard. Hear it everywhere.</h1>
         <p class="lead"><span data-i18n="lead">Pick the parts, press a key, and hear that exact build.</span>
-          <a class="local-badge" href="#privacy-title" data-i18n="localBadge">100% local · collects no data</a></p>
+          <a class="local-badge" href="#privacy-title" data-i18n="localBadge">100% local, collects no data</a></p>
       </div>
       <div class="tools">
         <div class="lang" role="group" aria-label="Language">
@@ -59,14 +80,15 @@
     <div class="container studio" id="studio">
       <div class="stage-wrap">
         <canvas id="stage" aria-label="3D keyboard. Click a key or type to hear it."></canvas>
+        <div class="rings" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span></div>
         <p id="status">Click a key, or type.</p>
         <div id="tray" class="tray" role="group" aria-label="Keyboard parts"></div>
       </div>
     </div>
 
     <section class="parts" aria-labelledby="parts-title">
-      <div class="container parts-grid">
-        <div class="head">
+      <div class="container">
+        <div class="head head-split">
           <h2 id="parts-title" data-i18n="partsTitle">Every part changes the sound.</h2>
           <p class="lead" data-i18n="partsLead">The page runs the same ratios the desktop app does.</p>
         </div>
@@ -86,8 +108,8 @@
     </section>
 
     <section class="mac" aria-labelledby="mac-title">
-      <div class="container">
-        <div class="head">
+      <div class="container mac-grid">
+        <div class="head mac-head">
           <h2 id="mac-title" data-i18n="macTitle">Then it follows your real keyboard.</h2>
           <p class="lead" data-i18n="macLead">The build you hear here becomes the sound of every app you type in.</p>
         </div>
@@ -114,21 +136,31 @@
     </section>
 
     <section class="close" aria-labelledby="close-title">
-      <div class="container close-grid">
-        <div class="close-action">
-          <h2 id="close-title" data-i18n="closeTitle">Take the build home.</h2>
-          <p class="lead" data-i18n="closeLead">For macOS 13 or later and 64-bit Windows. Free to use; unlock every switch, keycap set, case and mod for US$4.99, once.</p>
-          <p class="downloads"><a class="download download-lg" href="https://github.com/h-vien/keysound-page/releases/latest/download/Keysound.dmg" data-os="mac" data-i18n="downloadMac">Download for macOS</a>
-            <a class="download download-lg" href="https://github.com/h-vien/keysound-page/releases/download/v0.1.3/Keysound-0.2.0-x64-setup.exe" data-os="win" data-i18n="downloadWin">Download for Windows</a></p>
-          <p class="fine" data-i18n="macFine">Mac: signed with a Developer ID and notarized by Apple. On first launch macOS asks you to allow Input Monitoring.</p>
-          <p class="fine" data-i18n="winFine">Windows: run the setup file; Keysound then starts from the Start menu and sits in the system tray.</p>
+      <div class="container">
+        <div class="close-grid">
+          <div class="head">
+            <h2 id="close-title" data-i18n="closeTitle">Take the build home.</h2>
+            <p class="lead" data-i18n="closeLead">For macOS 13 or later and 64-bit Windows. Free to use; every switch, keycap set, case and mod for US$4.99, once.</p>
+          </div>
+          <ul class="in-app">
+            <li data-i18n="f1">A floating keyboard overlay that presses along with you</li>
+            <li data-i18n="f2">Five layouts, from 60% to full-size</li>
+            <li data-i18n="f3">Save and share builds as .keebpack files</li>
+            <li data-i18n="f4">Import Keysound v2 sound packs</li>
+          </ul>
         </div>
-        <ul class="in-app">
-          <li data-i18n="f1">A floating keyboard overlay that presses along with you</li>
-          <li data-i18n="f2">Five layouts, from 60% to full-size</li>
-          <li data-i18n="f3">Save and share builds as .keebpack files</li>
-          <li data-i18n="f4">Import Keysound v2 sound packs</li>
-        </ul>
+        <div class="platforms">
+          <div class="platform">
+            <h3>macOS</h3>
+            <a class="download download-lg" href="https://github.com/h-vien/keysound-page/releases/latest/download/Keysound.dmg" data-os="mac" data-i18n="downloadMac">Download for macOS</a>
+            <p class="fine" data-i18n="macFine">Mac: signed with a Developer ID and notarized by Apple. On first launch macOS asks you to allow Input Monitoring.</p>
+          </div>
+          <div class="platform">
+            <h3>Windows</h3>
+            <a class="download download-lg" href="https://github.com/h-vien/keysound-page/releases/download/v0.1.3/Keysound-0.2.0-x64-setup.exe" data-os="win" data-i18n="downloadWin">Download for Windows</a>
+            <p class="fine" data-i18n="winFine">Windows: run the setup file; Keysound then starts from the Start menu and sits in the system tray.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -139,10 +171,13 @@
         <img class="foot-icon" src="brand/keysound-192.png" srcset="brand/keysound-192.png 1x, brand/keysound-512.png 2x" width="128" height="128" alt="">
         <span>Keysound</span>
       </a>
-      <p data-i18n="credit">Key recordings are from Keysound packs, MIT license.</p>
+      <div class="foot-row">
+        <p data-i18n="credit">Key recordings are from Keysound packs, MIT license.</p>
+        <p class="foot-links"><a href="privacy.html" data-i18n="privacyLink">Privacy policy</a></p>
+      </div>
       <div class="foot-oss">
         <h2 class="foot-oss-title" data-i18n="ossTitle">Open-source attribution</h2>
-        <p><span data-i18n="ossLead">Real mechanical switch recordings courtesy of</span> <a href="https://github.com/hainguyents13/mechvibes" target="_blank" rel="noopener">hainguyents13/mechvibes</a> (<span data-i18n="ossLicense">MIT License</span> · <a href="https://github.com/h-vien/keysound-page/blob/main/THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener" data-i18n="ossNotices">Full License &amp; Notices</a>).</p>
+        <p><span data-i18n="ossLead">Real mechanical switch recordings courtesy of</span> <a href="https://github.com/hainguyents13/mechvibes" target="_blank" rel="noopener">hainguyents13/mechvibes</a> (<span data-i18n="ossLicense">MIT License</span>, <a href="https://github.com/h-vien/keysound-page/blob/main/THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener" data-i18n="ossNotices">Full License &amp; Notices</a>).</p>
       </div>
     </div>
   </footer>
