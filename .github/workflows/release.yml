@@ -2,7 +2,7 @@ name: Release DMG
 
 # Builds Keysound from the private app repo (h-vien/keysound), signs and notarizes it, and publishes the
 # DMG as this repo's latest release. The page's download button links
-# releases/latest/download/Keysound.dmg, so the asset always keeps that fixed name.
+# releases/latest/download/Keysound-Lite.dmg, so the asset always keeps that fixed name.
 #
 # Triggers:
 #   - repository_dispatch "release-dmg" {tag}: sent by the app repo when a v0.2.0+3 tag is pushed.
@@ -201,8 +201,8 @@ jobs:
         run: |
           NOTES="app/release-notes/$VERSION.md"
           [[ -f "$NOTES" ]] || { NOTES="$RUNNER_TEMP/notes.md"; echo "Keysound $VERSION for macOS 13 or later." > "$NOTES"; }
-          cp "app/dist/$DMG_NAME.dmg" "$RUNNER_TEMP/Keysound.dmg"
-          gh release create "$TAG" "$RUNNER_TEMP/Keysound.dmg" --repo "$GITHUB_REPOSITORY" \
+          cp "app/dist/$DMG_NAME.dmg" "$RUNNER_TEMP/Keysound-Lite.dmg"
+          gh release create "$TAG" "$RUNNER_TEMP/Keysound-Lite.dmg" --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --title "Keysound $VERSION" --notes-file "$NOTES" --latest
           echo "### Released Keysound $VERSION ($BUILD_NUMBER)" >> "$GITHUB_STEP_SUMMARY"
-          echo "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/Keysound.dmg" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/Keysound-Lite.dmg" >> "$GITHUB_STEP_SUMMARY"

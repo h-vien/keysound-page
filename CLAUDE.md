@@ -9,7 +9,7 @@ Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `mai
   when presets change there, update these too.
 - `vendor/` and `packs/` are third-party/bundled assets — don't edit. `packs/` are Keysound MIT packs:
   keep their `LICENSE.txt` files and `Keysound_LICENSE.txt`.
-- The download button links `releases/latest/download/Keysound.dmg` of this repo. `.github/workflows/release.yml`
+- The download button links `releases/latest/download/Keysound-Lite.dmg` of this repo. `.github/workflows/release.yml`
   builds it: pushing a `v0.2.0+3` tag in the private app repo sends a `release-dmg` dispatch here, and the
   workflow checks out that tag, signs, notarizes and publishes the DMG. This repo is public, so its logs
   must never print commit subjects or source.
